@@ -40,7 +40,7 @@ const statusesConfig: Record<StatusKey, { message: string; action(): void }> = {
 
 const BASE_URL =
   import.meta.env.VITE_BASE_URL?.trim() ||
-  "https://api.escuelajs.co/api/v1";
+  "https://dummyjson.com";
 
 console.log("Axios Base URL:", BASE_URL);
 

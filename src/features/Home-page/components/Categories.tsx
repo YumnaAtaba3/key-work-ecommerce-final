@@ -35,15 +35,36 @@ import testCategory from "../../../assets/Category/testing-cate-removebg-preview
 const categoryImageMap: Record<string, string> = {
   camera: CategoryCamera,
   cellphone: CategoryCellPhone,
+  smartphones: CategoryCellPhone,
+  "mobile-accessories": CategoryHeadphone,
   computer: CategoryComputer,
+  laptops: CategoryComputer,
+  tablets: CategoryComputer,
   gamepad: CategoryGamepad,
   smartwatch: CategoryWatch,
+  "mens-watches": CategoryWatch,
+  "womens-watches": CategoryWatch,
   headphone: CategoryHeadphone,
   clothes: clothes,
+  "mens-shirts": clothes,
+  "womens-dresses": clothes,
+  tops: clothes,
   furniture: furniture,
+  "home-decoration": furniture,
+  "kitchen-accessories": furniture,
   luxery: luxery,
+  beauty: luxery,
+  fragrances: luxery,
+  "skin-care": luxery,
+  "womens-jewellery": luxery,
+  "womens-bags": luxery,
+  sunglasses: luxery,
   shoes: shoes,
+  "mens-shoes": shoes,
+  "womens-shoes": shoes,
   testing: testCategory,
+  groceries: testCategory,
+  "sports-accessories": CategoryGamepad,
 };
 
 const Categories: React.FC = () => {
@@ -64,10 +85,14 @@ const Categories: React.FC = () => {
   };
 
   const enrichedCategories = categories.map((cat) => {
-    const key = (
+    const slugKey = cat.slug?.toLowerCase() || "";
+    const firstWordKey = (
       cat.slug?.split("-")[0] || cat.name.split(" ")[0]
     ).toLowerCase();
-    const localImage = categoryImageMap[key] || DefaultCategoryIcon;
+    const localImage =
+      categoryImageMap[slugKey] ||
+      categoryImageMap[firstWordKey] ||
+      DefaultCategoryIcon;
     return { ...cat, image: localImage };
   });
 

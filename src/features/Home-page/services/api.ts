@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { httpClient } from "../../../lib/axios";
+import ProductServices from "../../Products-page/services/api";
 
 export interface Category {
   id: number;
@@ -9,38 +10,47 @@ export interface Category {
   image: string;
 }
 
-const BASE_URL = "/categories";
+interface DummyJsonCategory {
+  slug: string;
+  name: string;
+  url: string;
+}
+
+const BASE_URL = "/products/categories";
 
 const CategoryServices = {
- 
   getAll: async (): Promise<Category[]> => {
-    const res = await httpClient.get(BASE_URL);
-    return res.data;
+    const res = await httpClient.get<DummyJsonCategory[]>(BASE_URL);
+    return (res.data || []).map((cat, index) => ({
+      id: index + 1,
+      name: cat.name,
+      slug: cat.slug,
+      image: "",
+    }));
   },
 
- 
   getById: async (id: number): Promise<Category> => {
-    const res = await httpClient.get(`${BASE_URL}/${id}`);
-    return res.data;
+    const categories = await CategoryServices.getAll();
+    const found = categories.find((cat) => cat.id === id);
+    if (!found) throw new Error(`Category with id ${id} not found`);
+    return found;
   },
-
 
   getBySlug: async (slug: string): Promise<Category> => {
-    const res = await httpClient.get(`${BASE_URL}/slug/${slug}`);
-    return res.data;
+    const categories = await CategoryServices.getAll();
+    const found = categories.find((cat) => cat.slug === slug);
+    if (!found) throw new Error(`Category with slug ${slug} not found`);
+    return found;
   },
-
 
   getProductsByCategoryId: async (
     id: number,
     offset = 0,
     limit = 20
   ): Promise<any[]> => {
-    const res = await httpClient.get(`${BASE_URL}/${id}/products?offset=${offset}&limit=${limit}`);
-    return res.data;
+    const category = await CategoryServices.getById(id);
+    return ProductServices.getAll(offset, limit, category.slug);
   },
-
-
 };
 
 export default CategoryServices;

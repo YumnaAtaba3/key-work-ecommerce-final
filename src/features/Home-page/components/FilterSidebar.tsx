@@ -18,14 +18,14 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { motion, type Variants } from "framer-motion";
 
 const categories = [
-  { name: "Woman’s Fashion", slug: "clothes" },
-  { name: "Men’s Fashion", slug: "luxery" },
-  { name: "Electronics", slug: "electronics" },
+  { name: "Woman’s Fashion", slug: "womens-dresses" },
+  { name: "Men’s Fashion", slug: "mens-shirts" },
+  { name: "Electronics", slug: "smartphones" },
   { name: "Home & Lifestyle", slug: "furniture" },
-  { name: "Sports & Outdoor", slug: "shoes" },
-  { name: "Baby’s & Toys", slug: "babys-toys" },
-  { name: "Groceries & Pets", slug: "testing" },
-  { name: "Health & Beauty", slug: "luxery-2" },
+  { name: "Sports & Outdoor", slug: "sports-accessories" },
+  { name: "Laptops & Tech", slug: "laptops" },
+  { name: "Groceries", slug: "groceries" },
+  { name: "Health & Beauty", slug: "beauty" },
 ];
 
 interface FilterSidebarProps {
