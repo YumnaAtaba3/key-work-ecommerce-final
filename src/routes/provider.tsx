@@ -63,7 +63,7 @@ export function AppRouterProvider({ children }: Props) {
         </Box>
       }
     >
-      <BrowserRouter basename="/E-commerce-Final-project">
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
       
         <RedirectHandler />
 
